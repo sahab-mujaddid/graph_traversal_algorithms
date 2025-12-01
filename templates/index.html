@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Graph Traversal Algorithms</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Graph Traversal Algorithms</h1>
+        <form method="POST" action="/run">
+            <label>Number of Vertices:</label>
+            <input type="number" name="vertices" value="5" required>
+
+            <label>Number of Edges:</label>
+            <input type="number" name="edges" value="6" required>
+
+            <label>Edges (comma separated, e.g. 0-1,1-2):</label>
+            <input type="text" name="edge_list" value="0-1,1-2,1-3,3-4,0-3,2-4" required>
+
+            <label>Start Node:</label>
+            <input type="number" name="start" value="0" required>
+
+            <label>Goal Node:</label>
+            <input type="number" name="goal" value="4" required>
+
+            <label>Choose Algorithm:</label>
+            <select name="algorithm">
+                <option value="bfs">BFS</option>
+                <option value="dfs">DFS</option>
+                <option value="iddfs">IDDFS</option>
+            </select>
+
+            <label>Max Depth (for IDDFS only):</label>
+            <input type="number" name="max_depth">
+
+            <button type="submit">Run Algorithm</button>
+        </form>
+
+        {% if result %}
+        <div class="output">
+            <h2>Result:</h2>
+            <p>{{ result }}</p>
+            <img src="{{ url_for('static', filename='graph.png') }}" alt="Graph Visualization" style="width:100%; margin-top:20px;">
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
